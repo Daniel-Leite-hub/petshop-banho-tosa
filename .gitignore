@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Dados gerados em tempo de execução
+atendimentos.json
+
+# Documentação PDF e arquivos auxiliares locais
+*.pdf
+build_pdf.py
+Projeto_Final_PetShop_Banho_e_Tosa.html
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

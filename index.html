@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Shop - Banho e Tosa</title>
+  <style>
+    :root {
+      --bg: #f0f0f0;
+      --surface: #ffffff;
+      --border: #c8c8c8;
+      --border-soft: #dcdcdc;
+      --text: #1a1a1a;
+      --muted: #555555;
+      --primary: #1f4e79;
+      --primary-hover: #173b5c;
+      --success: #2e7d32;
+      --danger: #b71c1c;
+      --row-select: #0078d7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Janela / Cartão estilo desktop limpo */
+    .window {
+      background: #f5f5f5;
+      border: 1px solid #b5b5b5;
+      border-radius: 6px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .titlebar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .window-body {
+      padding: 18px 20px 20px;
+    }
+
+    /* Login */
+    #view-login {
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .login-header h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .login-header p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .login-form .field-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .login-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    .alert-inline {
+      margin-bottom: 10px;
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      background: #fdecea;
+      color: var(--danger);
+      border: 1px solid #f5c2c0;
+    }
+
+    /* Principal */
+    #view-main {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    .main-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .main-top h1 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .atendente-badge {
+      font-size: 13px;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px 12px;
+      margin: 0 0 12px;
+      background: #f8f8f8;
+    }
+
+    legend {
+      padding: 0 6px;
+      font-size: 12.5px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    label {
+      font-size: 13px;
+      color: #222;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #b5b5b5;
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--row-select);
+      box-shadow: 0 0 0 1px rgba(0, 120, 215, 0.25);
+    }
+
+    .tutor-grid {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 8px 10px;
+      align-items: center;
+    }
+
+    .animal-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.6fr 96px;
+      gap: 4px 10px;
+      align-items: center;
+    }
+
+    .animal-grid .price-preview {
+      font-weight: 700;
+      font-size: 14px;
+      padding-left: 4px;
+    }
+
+    .animal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .discount-hint {
+      font-size: 11.5px;
+      color: #666;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      border: 1px solid #adadad;
+      border-radius: 3px;
+      background: #fdfdfd;
+      color: #1a1a1a;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    button:hover {
+      background: #e9f2fb;
+      border-color: #7eb4ea;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button.btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    button.btn-full {
+      width: 100%;
+      padding: 8px 14px;
+      margin-top: 6px;
+    }
+
+    .section-label {
+      font-weight: 700;
+      font-size: 13px;
+      margin: 0 0 5px;
+    }
+
+    .table-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      min-height: 165px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #f3f3f3;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #e2e2e2;
+      padding: 6px 10px;
+      font-weight: 600;
+      text-align: left;
+      color: #333;
+    }
+
+    th:last-child {
+      border-right: none;
+    }
+
+    td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    tbody tr {
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: #f3f8fd;
+    }
+
+    tbody tr.selected {
+      background: var(--row-select);
+      color: #ffffff;
+    }
+
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    .empty-row td {
+      text-align: center;
+      color: #777;
+      padding: 26px 10px;
+      cursor: default;
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 4px 26px;
+      align-items: baseline;
+    }
+
+    .sum-subtotal { font-size: 13.5px; }
+    .sum-desconto { font-size: 13.5px; color: var(--success); }
+    .sum-total { font-size: 17px; font-weight: 700; }
+    .sum-retirada { font-size: 13.5px; font-weight: 700; color: var(--primary); }
+
+    /* Modais (Histórico, Relatório, Comprovante) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-sm {
+      max-width: 460px;
+    }
+
+    .modal .window-body {
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px 14px;
+    }
+
+    .kpi-item span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .kpi-item strong {
+      font-size: 15px;
+    }
+
+    .kpi-liquido strong {
+      color: #1b5e20;
+      font-size: 16px;
+    }
+
+    .kpi-ticket strong {
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .report-tables {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 12px;
+    }
+
+    .report-tables .table-wrap {
+      min-height: 130px;
+      margin-bottom: 0;
+    }
+
+    .meta-line {
+      font-size: 12.5px;
+      color: #333;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .receipt-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .animal-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .report-tables {
+        grid-template-columns: 1fr;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN (UC01) -->
+  <section id="view-login" class="window">
+    <div class="titlebar">
+      <span>Pet Shop - Banho e Tosa | Login</span>
+      <span>UC01</span>
+    </div>
+    <div class="window-body">
+      <div class="login-header">
+        <h1>Pet Shop - Banho e Tosa</h1>
+        <p>Acesso restrito aos atendentes</p>
+      </div>
+
+      <div id="login-error" class="alert-inline hidden"></div>
+
+      <form id="form-login" class="login-form">
+        <div class="field-row">
+          <label for="input-usuario">Usuário:</label>
+          <input id="input-usuario" type="text" autocomplete="username" autofocus>
+        </div>
+        <div class="field-row">
+          <label for="input-senha">Senha:</label>
+          <input id="input-senha" type="password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primary btn-full">Entrar</button>
+      </form>
+
+      <div class="login-hint">Acesso padrão: <strong>admin</strong> / <strong>1234</strong></div>
+    </div>
+  </section>
+
+  <!-- TELA PRINCIPAL (UC02) -->
+  <main id="view-main" class="window hidden">
+    <div class="titlebar">
+      <span>Pet Shop - Banho e Tosa</span>
+      <span>Versão Web de Teste</span>
+    </div>
+    <div class="window-body">
+      <div class="main-top">
+        <h1>Pet Shop - Banho e Tosa</h1>
+        <div class="top-actions">
+          <span id="lbl-atendente" class="atendente-badge">Atendente: -</span>
+          <button type="button" id="btn-relatorio">Relatório</button>
+          <button type="button" id="btn-historico">Histórico</button>
+          <button type="button" id="btn-sair">Sair</button>
+        </div>
+      </div>
+
+      <div id="main-alert" class="alert-inline hidden"></div>
+
+      <fieldset>
+        <legend>Dados do Tutor</legend>
+        <div class="tutor-grid">
+          <label for="input-tutor">Tutor:</label>
+          <input id="input-tutor" type="text" placeholder="Nome completo do tutor">
+          <label for="input-telefone">Telefone:</label>
+          <input id="input-telefone" type="text" placeholder="(86) 99999-9999">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Incluir Animal e Serviço</legend>
+        <div class="animal-grid">
+          <label for="input-animal">Nome do Animal:</label>
+          <label for="select-porte">Porte:</label>
+          <label for="select-servico">Serviço:</label>
+          <label>Preço:</label>
+
+          <input id="input-animal" type="text" placeholder="Ex.: Thor">
+          <select id="select-porte">
+            <option value="Pequeno">Pequeno</option>
+            <option value="Médio">Médio</option>
+            <option value="Grande">Grande</option>
+          </select>
+          <select id="select-servico">
+            <option value="Banho">Banho</option>
+            <option value="Tosa">Tosa</option>
+            <option value="Hidratação">Hidratação</option>
+            <option value="Pacote Completo">Pacote Completo</option>
+          </select>
+          <div id="lbl-preco-preview" class="price-preview">R$ 45,00</div>
+        </div>
+
+        <div class="animal-footer">
+          <span class="discount-hint">Desconto progressivo: 2 animais (5%), 3 animais (10%), 4+ animais (15%)</span>
+          <div class="btn-group">
+            <button type="button" id="btn-remover">Remover Selecionado</button>
+            <button type="button" id="btn-adicionar">Adicionar Animal</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <p class="section-label">Animais:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th class="text-center" style="width: 110px;">Porte</th>
+              <th>Serviço</th>
+              <th class="text-right" style="width: 115px;">Preço</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-itens">
+            <tr class="empty-row"><td colspan="4">Nenhum animal adicionado ainda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-bar">
+        <div class="summary-grid">
+          <div id="lbl-subtotal" class="sum-subtotal">Subtotal: R$ 0,00</div>
+          <div id="lbl-desconto" class="sum-desconto">Desconto (0%): R$ 0,00</div>
+          <div id="lbl-total" class="sum-total">Total: R$ 0,00</div>
+          <div id="lbl-retirada" class="sum-retirada">Previsão de retirada: --:--</div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" id="btn-limpar">Limpar</button>
+          <button type="button" id="btn-registrar" class="btn-primary">Registrar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL HISTÓRICO (UC03) -->
+  <div id="modal-historico" class="modal-backdrop hidden">
+    <div class="window modal">
+      <div class="titlebar">
+        <span>Atendimentos Registrados</span>
+        <span>UC03</span>
+      </div>
+      <div class="window-body">
+        <div class="modal-header">
+          <h2>Histórico de Atendimentos Registrados</h2>
+          <span id="lbl-hist-count" class="atendente-badge">Total de registros: 0</span>
+        </div>
+
+        <div class="table-wrap" style="max-height: 200px;">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 60px;">Cód.</th>
+                <th class="text-center" style="width: 110px;">Entrada</th>
+                <th>Tutor</th>
+                <th class="text-center" style="width: 120px;">Telefone</th>
+                <th class="text-center" style="width: 70px;">Animais</th>
+                <th class="text-right" style="width: 115px;">Desconto</th>
+                <th class="text-right" style="width: 95px;">Total</th>
+                <th class="text-center" style="width: 75px;">Retirada</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-historico"></tbody>
+          </table>
+        </div>
+
+        <fieldset style="margin-bottom: 0;">
+          <legend>Detalhes do Atendimento Selecionado</legend>
+          <div id="lbl-hist-meta" class="meta-line">Nenhum atendimento registrado até o momento.</div>
+          <div class="table-wrap" style="min-height: 110px; max-height: 150px; margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Animal</th>
+                  <th class="text-center" style="width: 110px;">Porte</th>
+                  <th>Serviço</th>
+                  <th class="text-right" style="width: 110px;">Preço</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-hist-itens"></tbody>
+            </table>
+          </div>
+        </fieldset>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-fechar-historico">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RELATÓRIO (UC04) -->
+  <div id="modal-relatorio" class="modal-backdrop hidden">
+    <div class="window modal">
+      <div class="titlebar">
+        <span>Relatório de Faturamento e Estatísticas</span>
+        <span>UC04</span>
+      </div>
+      <div class="window-body">
+        <div class="modal-header">
+          <h2>Relatório de Faturamento e Estatísticas</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="select-periodo">Período:</label>
+            <select id="select-periodo" style="width: auto; min-width: 180px;"></select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Resumo Financeiro e Operacional</legend>
+          <div class="kpi-grid">
+            <div class="kpi-item"><span>Atendimentos</span><strong id="kpi-atendimentos">0</strong></div>
+            <div class="kpi-item"><span>Animais Atendidos</span><strong id="kpi-animais">0</strong></div>
+            <div class="kpi-item"><span>Serviços Realizados</span><strong id="kpi-servicos">0</strong></div>
+            <div class="kpi-item"><span>Mais Procurado</span><strong id="kpi-top">-</strong></div>
+            <div class="kpi-item"><span>Faturamento Bruto</span><strong id="kpi-bruto">R$ 0,00</strong></div>
+            <div class="kpi-item"><span>Descontos Concedidos</span><strong id="kpi-descontos">R$ 0,00</strong></div>
+            <div class="kpi-item kpi-liquido"><span>Faturamento Líquido</span><strong id="kpi-liquido">R$ 0,00</strong></div>
+            <div class="kpi-item kpi-ticket"><span>Ticket Médio</span><strong id="kpi-ticket">R$ 0,00</strong></div>
+          </div>
+        </fieldset>
+
+        <div class="report-tables">
+          <fieldset style="margin-bottom:0;">
+            <legend>Por Tipo de Serviço</legend>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Serviço</th>
+                    <th class="text-center" style="width: 60px;">Qtd.</th>
+                    <th class="text-right" style="width: 110px;">Valor Bruto</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-rel-servicos"></tbody>
+              </table>
+            </div>
+          </fieldset>
+
+          <fieldset style="margin-bottom:0;">
+            <legend>Por Porte do Animal</legend>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Porte</th>
+                    <th class="text-center" style="width: 105px;">Qtd. Serviços</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-rel-portes"></tbody>
+              </table>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-fechar-relatorio">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL COMPROVANTE -->
+  <div id="modal-comprovante" class="modal-backdrop hidden">
+    <div class="window modal modal-sm">
+      <div class="titlebar">
+        <span>Atendimento Registrado</span>
+        <span>Comprovante</span>
+      </div>
+      <div class="window-body">
+        <div id="receipt-content" class="receipt-box"></div>
+        <div class="modal-footer">
+          <button type="button" id="btn-fechar-comprovante" class="btn-primary">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Regras de negócio (espelho fiel de models.py e sistema.py)
+    // =========================================================================
+    const PORTES = ["Pequeno", "Médio", "Grande"];
+    const SERVICOS = ["Banho", "Tosa", "Hidratação", "Pacote Completo"];
+    const TEMPO_PREPARO_MINUTOS = 15;
+    const STORAGE_KEY = "petshop_banho_tosa_atendimentos_v1";
+
+    const TABELA_PRECOS = {
+      "Banho": { "Pequeno": 45.0, "Médio": 60.0, "Grande": 80.0 },
+      "Tosa": { "Pequeno": 50.0, "Médio": 65.0, "Grande": 85.0 },
+      "Hidratação": { "Pequeno": 35.0, "Médio": 45.0, "Grande": 60.0 },
+      "Pacote Completo": { "Pequeno": 110.0, "Médio": 145.0, "Grande": 190.0 }
+    };
+
+    const TABELA_DURACAO_MINUTOS = {
+      "Banho": { "Pequeno": 40, "Médio": 55, "Grande": 70 },
+      "Tosa": { "Pequeno": 45, "Médio": 60, "Grande": 75 },
+      "Hidratação": { "Pequeno": 25, "Médio": 35, "Grande": 45 },
+      "Pacote Completo": { "Pequeno": 90, "Médio": 120, "Grande": 150 }
+    };
+
+    const ATENDENTES = [
+      { nome: "Daniel Alves", usuario: "admin", senha: "1234" },
+      { nome: "Atendente Padrão", usuario: "atendente", senha: "pet123" }
+    ];
+
+    let atendenteLogado = null;
+    let itensRascunho = [];
+    let indiceSelecionado = -1;
+    let atendimentos = carregarAtendimentos();
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function formatarData(dt) {
+      return `${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)}/${dt.getFullYear()}`;
+    }
+
+    function formatarHora(dt) {
+      return `${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`;
+    }
+
+    function formatarDataHoraCurta(iso) {
+      const dt = new Date(iso);
+      return `${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)} ${formatarHora(dt)}`;
+    }
+
+    function formatarDataHoraCompleta(iso) {
+      const dt = new Date(iso);
+      return `${formatarData(dt)} às ${formatarHora(dt)}`;
+    }
+
+    function carregarAtendimentos() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        if (!salvo) return [];
+        const parsed = JSON.parse(salvo);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarAtendimentos() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(atendimentos));
+    }
+
+    function contarAnimaisDistintos(itens) {
+      const chaves = new Set(itens.map(i => `${i.animal.toLowerCase()}|${i.porte}`));
+      return chaves.size;
+    }
+
+    function calcularPercentualDesconto(itens) {
+      const qtd = contarAnimaisDistintos(itens);
+      if (qtd >= 4) return 0.15;
+      if (qtd === 3) return 0.10;
+      if (qtd === 2) return 0.05;
+      return 0.0;
+    }
+
+    function calcularResumo(itens, baseData = new Date()) {
+      if (!itens.length) {
+        return {
+          animaisDistintos: 0,
+          subtotal: 0,
+          percentual: 0,
+          desconto: 0,
+          total: 0,
+          retirada: null
+        };
+      }
+      const subtotal = Number(itens.reduce((acc, item) => acc + item.preco, 0).toFixed(2));
+      const percentual = calcularPercentualDesconto(itens);
+      const desconto = Number((subtotal * percentual).toFixed(2));
+      const total = Number((subtotal - desconto).toFixed(2));
+      const minutos = itens.reduce((acc, item) => acc + item.duracaoMinutos, 0) + TEMPO_PREPARO_MINUTOS;
+      const retirada = new Date(baseData.getTime() + minutos * 60000);
+      return {
+        animaisDistintos: contarAnimaisDistintos(itens),
+        subtotal,
+        percentual,
+        desconto,
+        total,
+        retirada
+      };
+    }
+
+    function gerarRelatorioDiario(apenasHoje = true) {
+      const hoje = new Date();
+      const hojeStr = formatarData(hoje);
+      const filtrados = apenasHoje
+        ? atendimentos.filter(a => formatarData(new Date(a.dataHoraEntrada)) === hojeStr)
+        : atendimentos;
+
+      const contagemServicos = Object.fromEntries(SERVICOS.map(s => [s, 0]));
+      const faturamentoServicos = Object.fromEntries(SERVICOS.map(s => [s, 0]));
+      const contagemPortes = Object.fromEntries(PORTES.map(p => [p, 0]));
+
+      let faturamentoBruto = 0;
+      let totalDescontos = 0;
+      let faturamentoLiquido = 0;
+      let totalAnimais = 0;
+      let totalServicos = 0;
+
+      for (const atend of filtrados) {
+        faturamentoBruto += atend.subtotal;
+        totalDescontos += atend.desconto;
+        faturamentoLiquido += atend.total;
+        totalAnimais += atend.animaisDistintos;
+        for (const item of atend.itens) {
+          contagemServicos[item.servico] += 1;
+          faturamentoServicos[item.servico] = Number((faturamentoServicos[item.servico] + item.preco).toFixed(2));
+          contagemPortes[item.porte] += 1;
+          totalServicos += 1;
+        }
+      }
+
+      const totalAtendimentos = filtrados.length;
+      const ticketMedio = totalAtendimentos > 0 ? Number((faturamentoLiquido / totalAtendimentos).toFixed(2)) : 0;
+
+      let topNome = "";
+      let topQtd = 0;
+      for (const serv of SERVICOS) {
+        if (contagemServicos[serv] > topQtd) {
+          topQtd = contagemServicos[serv];
+          topNome = serv;
+        }
+      }
+
+      return {
+        totalAtendimentos,
+        totalAnimais,
+        totalServicos,
+        faturamentoBruto: Number(faturamentoBruto.toFixed(2)),
+        totalDescontos: Number(totalDescontos.toFixed(2)),
+        faturamentoLiquido: Number(faturamentoLiquido.toFixed(2)),
+        ticketMedio,
+        servicoMaisProcurado: topQtd > 0 ? `${topNome} (${topQtd}x)` : "-",
+        contagemServicos,
+        faturamentoServicos,
+        contagemPortes
+      };
+    }
+
+    // =========================================================================
+    // Controle de Interface
+    // =========================================================================
+    const viewLogin = document.getElementById("view-login");
+    const viewMain = document.getElementById("view-main");
+    const loginError = document.getElementById("login-error");
+    const mainAlert = document.getElementById("main-alert");
+
+    const inputUsuario = document.getElementById("input-usuario");
+    const inputSenha = document.getElementById("input-senha");
+    const inputTutor = document.getElementById("input-tutor");
+    const inputTelefone = document.getElementById("input-telefone");
+    const inputAnimal = document.getElementById("input-animal");
+    const selectPorte = document.getElementById("select-porte");
+    const selectServico = document.getElementById("select-servico");
+    const lblPrecoPreview = document.getElementById("lbl-preco-preview");
+    const tbodyItens = document.getElementById("tbody-itens");
+
+    function mostrarErroLogin(msg) {
+      loginError.textContent = msg;
+      loginError.classList.remove("hidden");
+    }
+
+    function limparErroLogin() {
+      loginError.classList.add("hidden");
+    }
+
+    function mostrarAlertaMain(msg) {
+      mainAlert.textContent = msg;
+      mainAlert.classList.remove("hidden");
+    }
+
+    function limparAlertaMain() {
+      mainAlert.classList.add("hidden");
+    }
+
+    // UC01 - Login
+    document.getElementById("form-login").addEventListener("submit", (e) => {
+      e.preventDefault();
+      limparErroLogin();
+      const usuario = inputUsuario.value.trim();
+      const senha = inputSenha.value;
+
+      if (!usuario || !senha) {
+        mostrarErroLogin("Preencha usuário e senha.");
+        return;
+      }
+
+      const encontrado = ATENDENTES.find(a => a.usuario === usuario && a.senha === senha);
+      if (!encontrado) {
+        mostrarErroLogin("Usuário ou senha inválidos.");
+        inputSenha.value = "";
+        inputSenha.focus();
+        return;
+      }
+
+      atendenteLogado = encontrado;
+      document.getElementById("lbl-atendente").textContent = `Atendente: ${atendenteLogado.nome}`;
+      inputSenha.value = "";
+      viewLogin.classList.add("hidden");
+      viewMain.classList.remove("hidden");
+      atualizarPrecoPreview();
+      inputTutor.focus();
+    });
+
+    document.getElementById("btn-sair").addEventListener("click", () => {
+      atendenteLogado = null;
+      limparFormulario();
+      viewMain.classList.add("hidden");
+      viewLogin.classList.remove("hidden");
+      limparErroLogin();
+      inputUsuario.focus();
+    });
+
+    // UC02 - Registro de Atendimento
+    function atualizarPrecoPreview() {
+      const preco = TABELA_PRECOS[selectServico.value][selectPorte.value];
+      lblPrecoPreview.textContent = formatarMoeda(preco);
+    }
+
+    selectPorte.addEventListener("change", atualizarPrecoPreview);
+    selectServico.addEventListener("change", atualizarPrecoPreview);
+
+    function renderizarTabelaItens() {
+      tbodyItens.innerHTML = "";
+      if (!itensRascunho.length) {
+        tbodyItens.innerHTML = '<tr class="empty-row"><td colspan="4">Nenhum animal adicionado ainda.</td></tr>';
+        indiceSelecionado = -1;
+        atualizarResumoUI();
+        return;
+      }
+
+      itensRascunho.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        if (idx === indiceSelecionado) tr.classList.add("selected");
+        tr.innerHTML = `
+          <td>${escapeHtml(item.animal)}</td>
+          <td class="text-center">${item.porte}</td>
+          <td>${item.servico}</td>
+          <td class="text-right">${formatarMoeda(item.preco)}</td>
+        `;
+        tr.addEventListener("click", () => {
+          indiceSelecionado = idx;
+          renderizarTabelaItens();
+        });
+        tbodyItens.appendChild(tr);
+      });
+      atualizarResumoUI();
+    }
+
+    function atualizarResumoUI() {
+      const resumo = calcularResumo(itensRascunho);
+      const perc = Math.round(resumo.percentual * 100);
+      document.getElementById("lbl-subtotal").textContent = `Subtotal: ${formatarMoeda(resumo.subtotal)}`;
+      document.getElementById("lbl-desconto").textContent =
+        resumo.desconto > 0
+          ? `Desconto (${perc}%): - ${formatarMoeda(resumo.desconto)}`
+          : "Desconto (0%): R$ 0,00";
+      document.getElementById("lbl-total").textContent = `Total: ${formatarMoeda(resumo.total)}`;
+      document.getElementById("lbl-retirada").textContent =
+        resumo.retirada ? `Previsão de retirada: ${formatarHora(resumo.retirada)}` : "Previsão de retirada: --:--";
+    }
+
+    function adicionarItem() {
+      limparAlertaMain();
+      const nome = inputAnimal.value.trim();
+      if (!nome) {
+        mostrarAlertaMain("Informe o nome do animal.");
+        inputAnimal.focus();
+        return;
+      }
+
+      const porte = selectPorte.value;
+      const servico = selectServico.value;
+
+      const duplicado = itensRascunho.some(
+        i => i.animal.toLowerCase() === nome.toLowerCase() && i.porte === porte && i.servico === servico
+      );
+      if (duplicado) {
+        mostrarAlertaMain(`O animal '${nome}' já possui o serviço '${servico}' adicionado.`);
+        return;
+      }
+
+      itensRascunho.push({
+        animal: nome,
+        porte,
+        servico,
+        preco: TABELA_PRECOS[servico][porte],
+        duracaoMinutos: TABELA_DURACAO_MINUTOS[servico][porte]
+      });
+
+      inputAnimal.value = "";
+      inputAnimal.focus();
+      indiceSelecionado = -1;
+      renderizarTabelaItens();
+    }
+
+    document.getElementById("btn-adicionar").addEventListener("click", adicionarItem);
+    inputAnimal.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        adicionarItem();
+      }
+    });
+
+    document.getElementById("btn-remover").addEventListener("click", () => {
+      limparAlertaMain();
+      if (indiceSelecionado < 0 || indiceSelecionado >= itensRascunho.length) {
+        mostrarAlertaMain("Selecione um item na tabela para remover.");
+        return;
+      }
+      itensRascunho.splice(indiceSelecionado, 1);
+      indiceSelecionado = -1;
+      renderizarTabelaItens();
+    });
+
+    function limparFormulario() {
+      limparAlertaMain();
+      inputTutor.value = "";
+      inputTelefone.value = "";
+      inputAnimal.value = "";
+      itensRascunho = [];
+      indiceSelecionado = -1;
+      renderizarTabelaItens();
+    }
+
+    document.getElementById("btn-limpar").addEventListener("click", () => {
+      limparFormulario();
+      inputTutor.focus();
+    });
+
+    document.getElementById("btn-registrar").addEventListener("click", () => {
+      limparAlertaMain();
+      const tutor = inputTutor.value.trim();
+      const telefone = inputTelefone.value.trim();
+      const digitos = telefone.replace(/\D/g, "");
+
+      if (!tutor) {
+        mostrarAlertaMain("Informe o nome do tutor.");
+        inputTutor.focus();
+        return;
+      }
+      if (digitos.length < 8) {
+        mostrarAlertaMain("Informe um telefone válido (mínimo de 8 dígitos).");
+        inputTelefone.focus();
+        return;
+      }
+      if (!itensRascunho.length) {
+        mostrarAlertaMain("Adicione pelo menos um animal e serviço antes de registrar.");
+        inputAnimal.focus();
+        return;
+      }
+
+      const agora = new Date();
+      const resumo = calcularResumo(itensRascunho, agora);
+      const proximoCodigo = atendimentos.length ? Math.max(...atendimentos.map(a => a.codigo)) + 1 : 1;
+
+      const registro = {
+        codigo: proximoCodigo,
+        tutor,
+        telefone,
+        atendente: atendenteLogado.nome,
+        dataHoraEntrada: agora.toISOString(),
+        horarioRetirada: resumo.retirada.toISOString(),
+        animaisDistintos: resumo.animaisDistintos,
+        subtotal: resumo.subtotal,
+        percentualDesconto: Math.round(resumo.percentual * 100),
+        desconto: resumo.desconto,
+        total: resumo.total,
+        itens: itensRascunho.map(i => ({ ...i }))
+      };
+
+      atendimentos.push(registro);
+      salvarAtendimentos();
+
+      const codFmt = `#${String(registro.codigo).padStart(3, "0")}`;
+      document.getElementById("receipt-content").textContent =
+        `Atendimento ${codFmt} registrado com sucesso!\n\n` +
+        `Tutor: ${registro.tutor} (${registro.telefone})\n` +
+        `Animais atendidos: ${registro.animaisDistintos} (${registro.itens.length} serviço(s))\n` +
+        `Subtotal: ${formatarMoeda(registro.subtotal)}\n` +
+        `Desconto (${registro.percentualDesconto}%): ${formatarMoeda(registro.desconto)}\n` +
+        `Total a pagar: ${formatarMoeda(registro.total)}\n` +
+        `Horário previsto de retirada: ${formatarDataHoraCompleta(registro.horarioRetirada)}`;
+
+      document.getElementById("modal-comprovante").classList.remove("hidden");
+      limparFormulario();
+    });
+
+    document.getElementById("btn-fechar-comprovante").addEventListener("click", () => {
+      document.getElementById("modal-comprovante").classList.add("hidden");
+      inputTutor.focus();
+    });
+
+    // UC03 - Histórico
+    const modalHistorico = document.getElementById("modal-historico");
+    const tbodyHistorico = document.getElementById("tbody-historico");
+    const tbodyHistItens = document.getElementById("tbody-hist-itens");
+    const lblHistMeta = document.getElementById("lbl-hist-meta");
+    let histSelecionadoIdx = -1;
+
+    function renderizarHistorico() {
+      document.getElementById("lbl-hist-count").textContent = `Total de registros: ${atendimentos.length}`;
+      tbodyHistorico.innerHTML = "";
+      tbodyHistItens.innerHTML = "";
+
+      if (!atendimentos.length) {
+        tbodyHistorico.innerHTML = '<tr class="empty-row"><td colspan="8">Nenhum atendimento registrado até o momento.</td></tr>';
+        lblHistMeta.textContent = "Nenhum atendimento registrado até o momento.";
+        return;
+      }
+
+      if (histSelecionadoIdx < 0 || histSelecionadoIdx >= atendimentos.length) {
+        histSelecionadoIdx = atendimentos.length - 1;
+      }
+
+      atendimentos.forEach((atend, idx) => {
+        const tr = document.createElement("tr");
+        if (idx === histSelecionadoIdx) tr.classList.add("selected");
+        tr.innerHTML = `
+          <td class="text-center">#${String(atend.codigo).padStart(3, "0")}</td>
+          <td class="text-center">${formatarDataHoraCurta(atend.dataHoraEntrada)}</td>
+          <td>${escapeHtml(atend.tutor)}</td>
+          <td class="text-center">${escapeHtml(atend.telefone)}</td>
+          <td class="text-center">${atend.animaisDistintos}</td>
+          <td class="text-right">${atend.percentualDesconto}% (${formatarMoeda(atend.desconto)})</td>
+          <td class="text-right">${formatarMoeda(atend.total)}</td>
+          <td class="text-center">${formatarHora(new Date(atend.horarioRetirada))}</td>
+        `;
+        tr.addEventListener("click", () => {
+          histSelecionadoIdx = idx;
+          renderizarHistorico();
+        });
+        tbodyHistorico.appendChild(tr);
+      });
+
+      const sel = atendimentos[histSelecionadoIdx];
+      lblHistMeta.textContent =
+        `Atendimento #${String(sel.codigo).padStart(3, "0")}  |  Atendente: ${sel.atendente}  |  ` +
+        `Subtotal: ${formatarMoeda(sel.subtotal)}  |  Desconto (${sel.percentualDesconto}%): ${formatarMoeda(sel.desconto)}  |  ` +
+        `Retirada: ${formatarDataHoraCompleta(sel.horarioRetirada)}`;
+
+      sel.itens.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(item.animal)}</td>
+          <td class="text-center">${item.porte}</td>
+          <td>${item.servico}</td>
+          <td class="text-right">${formatarMoeda(item.preco)}</td>
+        `;
+        tbodyHistItens.appendChild(tr);
+      });
+    }
+
+    document.getElementById("btn-historico").addEventListener("click", () => {
+      histSelecionadoIdx = atendimentos.length - 1;
+      renderizarHistorico();
+      modalHistorico.classList.remove("hidden");
+    });
+
+    document.getElementById("btn-fechar-historico").addEventListener("click", () => {
+      modalHistorico.classList.add("hidden");
+    });
+
+    // UC04 - Relatório de Faturamento Diário
+    const modalRelatorio = document.getElementById("modal-relatorio");
+    const selectPeriodo = document.getElementById("select-periodo");
+
+    function renderizarRelatorio() {
+      const apenasHoje = selectPeriodo.value === "hoje";
+      const rel = gerarRelatorioDiario(apenasHoje);
+
+      document.getElementById("kpi-atendimentos").textContent = rel.totalAtendimentos;
+      document.getElementById("kpi-animais").textContent = rel.totalAnimais;
+      document.getElementById("kpi-servicos").textContent = rel.totalServicos;
+      document.getElementById("kpi-top").textContent = rel.servicoMaisProcurado;
+      document.getElementById("kpi-bruto").textContent = formatarMoeda(rel.faturamentoBruto);
+      document.getElementById("kpi-descontos").textContent = formatarMoeda(rel.totalDescontos);
+      document.getElementById("kpi-liquido").textContent = formatarMoeda(rel.faturamentoLiquido);
+      document.getElementById("kpi-ticket").textContent = formatarMoeda(rel.ticketMedio);
+
+      const tbodyServ = document.getElementById("tbody-rel-servicos");
+      tbodyServ.innerHTML = "";
+      SERVICOS.forEach((s) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${s}</td>
+          <td class="text-center">${rel.contagemServicos[s]}</td>
+          <td class="text-right">${formatarMoeda(rel.faturamentoServicos[s])}</td>
+        `;
+        tbodyServ.appendChild(tr);
+      });
+
+      const tbodyPorte = document.getElementById("tbody-rel-portes");
+      tbodyPorte.innerHTML = "";
+      PORTES.forEach((p) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${p}</td>
+          <td class="text-center">${rel.contagemPortes[p]}</td>
+        `;
+        tbodyPorte.appendChild(tr);
+      });
+    }
+
+    document.getElementById("btn-relatorio").addEventListener("click", () => {
+      const hojeStr = formatarData(new Date());
+      selectPeriodo.innerHTML = `
+        <option value="hoje">Hoje (${hojeStr})</option>
+        <option value="todos">Todos os registros</option>
+      `;
+      selectPeriodo.value = "hoje";
+      renderizarRelatorio();
+      modalRelatorio.classList.remove("hidden");
+    });
+
+    selectPeriodo.addEventListener("change", renderizarRelatorio);
+
+    document.getElementById("btn-fechar-relatorio").addEventListener("click", () => {
+      modalRelatorio.classList.add("hidden");
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+@startuml
+actor Atendente
+boundary TelaPrincipal
+control SistemaPetShop
+entity "atendimento : Atendimento" as Atend
+entity "servico : Servico" as Serv
+
+Atendente -> TelaPrincipal : informarTutor(nome, telefone)
+activate TelaPrincipal
+
+loop para cada animal e serviço
+  Atendente -> TelaPrincipal : adicionarAnimal(nome, porte, tipo)
+  TelaPrincipal -> SistemaPetShop : consultar_preco(tipo, porte)
+  activate SistemaPetShop
+  SistemaPetShop -> Serv : calcular_preco(porte)
+  activate Serv
+  Serv --> SistemaPetShop : preco
+  deactivate Serv
+  SistemaPetShop --> TelaPrincipal : preco
+  deactivate SistemaPetShop
+  TelaPrincipal --> Atendente : atualizarTabelaEResumo()
+end
+
+Atendente -> TelaPrincipal : clicarRegistrar()
+TelaPrincipal -> SistemaPetShop : criar_atendimento(nome, telefone)
+activate SistemaPetShop
+SistemaPetShop -> Atend ** : <<create>> Atendimento
+SistemaPetShop --> TelaPrincipal : atendimento
+deactivate SistemaPetShop
+
+loop para cada item da tabela
+  TelaPrincipal -> Atend : adicionar_item(animal, servico)
+  activate Atend
+  Atend --> TelaPrincipal : itemAtendimento
+  deactivate Atend
+end
+
+TelaPrincipal -> SistemaPetShop : registrar_atendimento(atendimento)
+activate SistemaPetShop
+SistemaPetShop -> Atend : calcular_desconto()
+activate Atend
+Atend --> SistemaPetShop : desconto
+deactivate Atend
+
+SistemaPetShop -> Atend : calcular_total()
+activate Atend
+Atend --> SistemaPetShop : total
+deactivate Atend
+
+SistemaPetShop -> Atend : calcular_horario_retirada()
+activate Atend
+Atend --> SistemaPetShop : horarioRetirada
+deactivate Atend
+
+SistemaPetShop -> SistemaPetShop : _salvar_em_arquivo()
+
+SistemaPetShop --> TelaPrincipal : atendimentoRegistrado
+deactivate SistemaPetShop
+
+TelaPrincipal --> Atendente : exibirComprovante()
+deactivate TelaPrincipal
+@enduml

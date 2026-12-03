@@ -1,0 +1,27 @@
+@startuml
+actor Atendente
+boundary TelaPrincipal
+boundary JanelaHistorico
+control SistemaPetShop
+
+Atendente -> TelaPrincipal : clicarHistorico()
+activate TelaPrincipal
+
+TelaPrincipal -> JanelaHistorico ** : <<create>> abrirHistorico()
+deactivate TelaPrincipal
+activate JanelaHistorico
+
+JanelaHistorico -> SistemaPetShop : listar_atendimentos()
+activate SistemaPetShop
+SistemaPetShop --> JanelaHistorico : listaAtendimentos
+deactivate SistemaPetShop
+
+JanelaHistorico --> Atendente : exibirTabelaAtendimentos()
+
+opt selecionar atendimento na lista
+  Atendente -> JanelaHistorico : selecionarAtendimento()
+  JanelaHistorico --> Atendente : exibirDetalhesItens()
+end
+
+deactivate JanelaHistorico
+@enduml

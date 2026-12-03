@@ -1,0 +1,82 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum Porte {
+  PEQUENO
+  MEDIO
+  GRANDE
+}
+
+enum TipoServico {
+  BANHO
+  TOSA
+  HIDRATACAO
+  PACOTE_COMPLETO
+}
+
+class SistemaPetShop {
+  - atendente_logado: Atendente
+  - caminho_dados: Path
+  + autenticar(usuario: str, senha: str): Atendente
+  + encerrar_sessao(): void
+  + consultar_preco(tipo: TipoServico, porte: Porte): float
+  + simular_resumo(itens: List): Atendimento
+  + criar_atendimento(nome: str, telefone: str): Atendimento
+  + registrar_atendimento(atendimento: Atendimento): Atendimento
+  + listar_atendimentos(): List<Atendimento>
+  + gerar_relatorio_diario(data: date, apenas_data: bool): dict
+}
+
+class Atendente {
+  + nome: str
+  + usuario: str
+  - senha: str
+  + autenticar(usuario: str, senha: str): bool
+}
+
+class Tutor {
+  + nome: str
+  + telefone: str
+  + adicionar_animal(animal: Animal): void
+}
+
+class Animal {
+  + nome: str
+  + porte: Porte
+}
+
+class Servico {
+  + tipo: TipoServico
+  + calcular_preco(porte: Porte): float
+  + calcular_duracao_minutos(porte: Porte): int
+}
+
+class ItemAtendimento {
+  + preco: float
+  + duracao_minutos: int
+}
+
+class Atendimento {
+  + codigo: int
+  + data_hora_entrada: datetime
+  + adicionar_item(animal: Animal, servico: Servico): ItemAtendimento
+  + remover_item(indice: int): void
+  + quantidade_animais_distintos(): int
+  + calcular_subtotal(): float
+  + calcular_percentual_desconto(): float
+  + calcular_desconto(): float
+  + calcular_total(): float
+  + calcular_horario_retirada(): datetime
+}
+
+SistemaPetShop "1" --> "1..*" Atendente : possui
+SistemaPetShop "1" --> "0..*" Atendimento : registra
+Atendimento "0..*" --> "1" Atendente : realizado por
+Atendimento "1..*" --> "1" Tutor : solicitado por
+Tutor "1" --> "1..*" Animal : possui
+Atendimento "1" *-- "1..*" ItemAtendimento : contém
+ItemAtendimento "0..*" --> "1" Animal : refere-se a
+ItemAtendimento "0..*" --> "1" Servico : solicita
+Animal ..> Porte
+Servico ..> TipoServico
+@enduml

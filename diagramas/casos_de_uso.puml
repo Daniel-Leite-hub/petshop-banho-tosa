@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+
+actor "Atendente" as A
+
+rectangle "Sistema Pet Shop - Banho e Tosa" {
+  usecase "UC01 - Realizar Login" as UC01
+  usecase "UC02 - Registrar Atendimento\nde Banho e Tosa" as UC02
+  usecase "UC03 - Consultar Atendimentos\nRegistrados" as UC03
+  usecase "UC04 - Emitir Relatório de\nFaturamento Diário" as UC04
+  usecase "Calcular Total e\nPrevisão de Retirada" as UC_CALC
+  usecase "Aplicar Desconto\npor Quantidade" as UC_DESC
+}
+
+A --> UC01
+A --> UC02
+A --> UC03
+A --> UC04
+
+UC02 ..> UC_CALC : <<include>>
+UC_DESC ..> UC02 : <<extend>>
+@enduml

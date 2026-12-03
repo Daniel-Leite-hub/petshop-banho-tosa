@@ -1,0 +1,34 @@
+@startuml
+actor Atendente
+boundary TelaPrincipal
+boundary JanelaRelatorio
+control SistemaPetShop
+entity "atend : Atendimento" as Atend
+
+Atendente -> TelaPrincipal : clicarRelatorio()
+activate TelaPrincipal
+
+TelaPrincipal -> JanelaRelatorio ** : <<create>> abrirRelatorio()
+deactivate TelaPrincipal
+activate JanelaRelatorio
+
+JanelaRelatorio -> SistemaPetShop : gerar_relatorio_diario(data, apenas_data)
+activate SistemaPetShop
+
+loop para cada atendimento do período
+  SistemaPetShop -> Atend : calcular_subtotal()
+  activate Atend
+  Atend --> SistemaPetShop : subtotal
+  SistemaPetShop -> Atend : calcular_desconto()
+  Atend --> SistemaPetShop : desconto
+  SistemaPetShop -> Atend : calcular_total()
+  Atend --> SistemaPetShop : total
+  deactivate Atend
+end
+
+SistemaPetShop --> JanelaRelatorio : relatorio : dict
+deactivate SistemaPetShop
+
+JanelaRelatorio --> Atendente : exibirIndicadoresETabelas()
+deactivate JanelaRelatorio
+@enduml

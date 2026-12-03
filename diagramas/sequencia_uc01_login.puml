@@ -1,0 +1,28 @@
+@startuml
+actor Atendente
+boundary TelaLogin
+control SistemaPetShop
+entity "atendente : Atendente" as EntAtendente
+
+Atendente -> TelaLogin : informarCredenciais(usuario, senha)
+activate TelaLogin
+
+TelaLogin -> SistemaPetShop : autenticar(usuario, senha)
+activate SistemaPetShop
+
+SistemaPetShop -> EntAtendente : autenticar(usuario, senha)
+activate EntAtendente
+EntAtendente --> SistemaPetShop : valido : bool
+deactivate EntAtendente
+
+alt credenciais válidas
+  SistemaPetShop --> TelaLogin : atendente
+  TelaLogin --> Atendente : abrirTelaPrincipal()
+else credenciais inválidas
+  SistemaPetShop --> TelaLogin : None
+  TelaLogin --> Atendente : exibirMensagemErro()
+end
+
+deactivate SistemaPetShop
+deactivate TelaLogin
+@enduml
